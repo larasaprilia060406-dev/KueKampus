@@ -72,6 +72,10 @@ Route::middleware(['auth', 'admin'])->group(function () {
             'totalProducts' => \App\Models\Product::count(),
             'totalCategories' => \App\Models\Category::count(),
             'pendingOrders' => \App\Models\Order::where('order_status', 'pending')->count(),
+
+            // Statistik transaksi
+            'totalTransactions' => \App\Models\Order::where('payment_status', 'paid')->count(),
+            'totalRevenue' => \App\Models\Order::where('payment_status', 'paid')->sum('total_amount'),
         ]);
     })->name('admin.dashboard');
 
