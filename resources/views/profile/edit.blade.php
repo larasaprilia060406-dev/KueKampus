@@ -14,32 +14,6 @@
             color: #49352b;
         }
 
-        .navbar {
-            background: #fff;
-            padding: 18px 7%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            box-shadow: 0 2px 10px rgba(73, 53, 43, .08);
-        }
-
-        .logo {
-            font-size: 23px;
-            font-weight: bold;
-            color: #49352b;
-            text-decoration: none;
-        }
-
-        .logo span {
-            color: #c98f69;
-        }
-
-        .navbar a {
-            color: #49352b;
-            text-decoration: none;
-            margin-left: 22px;
-        }
-
         .container {
             max-width: 1000px;
             margin: 45px auto;
@@ -72,9 +46,6 @@
         }
 
         @media (max-width: 600px) {
-            .navbar {
-                padding: 16px 5%;
-            }
 
             .container {
                 margin-top: 30px;
@@ -88,15 +59,7 @@
 </head>
 <body>
 
-    <header class="navbar">
-        <a href="/" class="logo">KueKampus<span>.id</span></a>
-
-        <nav>
-            <a href="/">Beranda</a>
-            <a href="{{ route('produk.index') }}">Produk</a>
-            <a href="{{ route('cart.index') }}">Keranjang</a>
-        </nav>
-    </header>
+    @include('components.public-navbar')
 
     <main class="container">
         <h1 class="page-title">Profil Saya</h1>

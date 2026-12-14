@@ -1,140 +1,258 @@
-<!DOCTYPE html>
-<html lang="id">
+@extends('admin.layouts.app')
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Detail Pesanan | KueKampus.id</title>
+@section('title', 'Detail Pesanan')
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
+@push('styles')
+<style>
+    .order-detail-wrapper {
+        width: 100%;
+    }
+
+    .page-description {
+        color: #806f63;
+        margin-bottom: 25px;
+    }
+
+    .back-link {
+        display: inline-block;
+        color: #75452e;
+        text-decoration: none;
+        font-weight: 600;
+        margin-bottom: 18px;
+    }
+
+    .back-link:hover {
+        color: #49352b;
+    }
+
+    .detail-card {
+        background: #ffffff;
+        border: 1px solid #eee3d8;
+        border-radius: 12px;
+        padding: 25px;
+        margin-bottom: 22px;
+    }
+
+    .detail-card h2 {
+        color: #49352b;
+        font-size: 19px;
+        margin-bottom: 20px;
+    }
+
+    .info-list {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px 30px;
+    }
+
+    .info-item {
+        line-height: 1.6;
+        color: #806f63;
+        overflow-wrap: anywhere;
+    }
+
+    .info-item strong {
+        display: block;
+        color: #49352b;
+        margin-bottom: 4px;
+    }
+
+    .status {
+        display: inline-block;
+        padding: 6px 12px;
+        border-radius: 20px;
+        background: #f3e8dc;
+        color: #75452e;
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+    .section-divider {
+        border: 0;
+        border-top: 1px solid #eee5de;
+        margin: 25px 0;
+    }
+
+    .alert-success {
+        background: #eaf6ed;
+        color: #246b39;
+        border: 1px solid #c9e8d0;
+        border-radius: 8px;
+        padding: 12px 16px;
+        margin-bottom: 18px;
+    }
+
+    .alert-error {
+        color: #b42318;
+        font-size: 13px;
+        margin-top: 8px;
+    }
+
+    .status-form {
+        display: flex;
+        align-items: flex-start;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .form-control {
+        padding: 11px 14px;
+        border: 1px solid #d9c9bb;
+        border-radius: 7px;
+        background: #fffaf5;
+        color: #49352b;
+        font-size: 14px;
+        min-width: 200px;
+    }
+
+    .form-control:focus {
+        outline: none;
+        border-color: #75452e;
+        box-shadow: 0 0 0 3px rgba(117, 69, 46, 0.1);
+    }
+
+    .btn-save {
+        padding: 11px 20px;
+        background: #75452e;
+        color: #ffffff;
+        border: none;
+        border-radius: 7px;
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+    .btn-save:hover {
+        background: #49352b;
+    }
+
+    .table-wrapper {
+        overflow-x: auto;
+    }
+
+    .products-table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 650px;
+    }
+
+    .products-table th,
+    .products-table td {
+        padding: 15px;
+        text-align: left;
+        border-bottom: 1px solid #eee5de;
+    }
+
+    .products-table th {
+        background: #f8e9dc;
+        color: #49352b;
+        font-weight: 600;
+    }
+
+    .products-table tbody tr:last-child td {
+        border-bottom: none;
+    }
+
+    .empty-state {
+        text-align: center !important;
+        color: #806f63;
+        padding: 25px !important;
+    }
+
+    .total {
+        text-align: right;
+        color: #49352b;
+        font-size: 17px;
+        font-weight: 700;
+        margin-top: 22px;
+    }
+
+    @media (max-width: 768px) {
+        .info-list {
+            grid-template-columns: 1fr;
         }
 
-        body {
-            font-family: Arial, sans-serif;
-            background: #fffaf5;
-            color: #49352b;
-            padding: 30px;
+        .detail-card {
+            padding: 18px;
         }
+    }
+</style>
+@endpush
 
-        .container {
-            max-width: 1000px;
-            margin: auto;
-        }
+@section('content')
+<div class="order-detail-wrapper">
 
-        .back {
-            display: inline-block;
-            margin-bottom: 20px;
-            color: #75452e;
-            text-decoration: none;
-        }
+    <a href="{{ route('admin.orders.index') }}" class="back-link">
+        &larr; Kembali ke Daftar Pesanan
+    </a>
 
-        h1 {
-            margin-bottom: 25px;
-        }
+    <p class="page-description">
+        Informasi lengkap dan pengelolaan pesanan pelanggan KueKampus.id.
+    </p>
 
-        .card {
-            background: white;
-            padding: 22px;
-            border-radius: 10px;
-            margin-bottom: 20px;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, .06);
-        }
+    <div class="detail-card">
+        <h2>Informasi Pesanan</h2>
 
-        h2 {
-            font-size: 18px;
-            margin-bottom: 18px;
-        }
+        <div class="info-list">
+            <div class="info-item">
+                <strong>Nomor Pesanan</strong>
+                {{ $order->order_number }}
+            </div>
 
-        .info p {
-            margin-bottom: 12px;
-            line-height: 1.5;
-        }
+            <div class="info-item">
+                <strong>Nama Pelanggan</strong>
+                {{ $order->user->name ?? 'Pengguna tidak ditemukan' }}
+            </div>
 
-        table {
-            width: 100%;
-            border-collapse: collapse;
-        }
+            <div class="info-item">
+                <strong>Email</strong>
+                {{ $order->user->email ?? '-' }}
+            </div>
 
-        th,
-        td {
-            padding: 13px;
-            text-align: left;
-            border-bottom: 1px solid #eee5de;
-        }
+            <div class="info-item">
+                <strong>Alamat Pengiriman</strong>
+                {{ $order->shipping_address }}
+            </div>
 
-        th {
-            background: #f8eee6;
-        }
+            <div class="info-item">
+                <strong>Tanggal Pesanan</strong>
+                {{ $order->created_at->format('d-m-Y H:i') }}
+            </div>
 
-        .total {
-            text-align: right;
-            font-weight: bold;
-            margin-top: 18px;
-        }
+            <div class="info-item">
+                <strong>Status Pembayaran</strong>
+                <span class="status">
+                    {{ ucfirst($order->payment_status) }}
+                </span>
+            </div>
 
-        .status {
-            display: inline-block;
-            padding: 6px 10px;
-            border-radius: 20px;
-            background: #f3e8dc;
-            font-size: 13px;
-        }
+            <div class="info-item">
+                <strong>Status Pesanan Saat Ini</strong>
+                <span class="status">
+                    {{ ucfirst($order->order_status) }}
+                </span>
+            </div>
+        </div>
 
-        .table-wrapper {
-            overflow-x: auto;
-        }
-    </style>
-</head>
+        <hr class="section-divider">
 
-<body>
+        <h2>Perbarui Status Pesanan</h2>
 
-    <div class="container">
-
-        <a href="{{ route('admin.orders.index') }}" class="back">
-            &larr; Kembali ke Daftar Pesanan
-        </a>
-
-        <h1>Detail Pesanan</h1>
-
-        <div class="card info">
-            <h2>Informasi Pesanan</h2>
-
-            <p><strong>Nomor Pesanan:</strong> {{ $order->order_number }}</p>
-            <p><strong>Nama Pelanggan:</strong> {{ $order->user->name ?? 'Pengguna tidak ditemukan' }}</p>
-            <p><strong>Email:</strong> {{ $order->user->email ?? '-' }}</p>
-            <p><strong>Alamat Pengiriman:</strong> {{ $order->shipping_address }}</p>
-            <p><strong>Tanggal Pesanan:</strong> {{ $order->created_at->format('d-m-Y H:i') }}</p>
-            <p><strong>Status Pembayaran:</strong>
-                <span class="status">{{ ucfirst($order->payment_status) }}</span>
-            </p>
-            <p><strong>Status Pesanan Saat Ini:</strong>
-                <span class="status">{{ ucfirst($order->order_status) }}</span>
-            </p>
-
-            <hr style="margin: 20px 0; border: 0; border-top: 1px solid #eee5de;">
-
-            <h2>Perbarui Status Pesanan</h2>
-
-            @if (session('success'))
-            <p style="color: green; margin-bottom: 15px;">
+        @if (session('success'))
+            <div class="alert-success">
                 {{ session('success') }}
-            </p>
-            @endif
+            </div>
+        @endif
 
-            <form action="{{ route('admin.orders.updateStatus', $order->id) }}"
-                method="POST">
+        <form
+            action="{{ route('admin.orders.updateStatus', $order->id) }}"
+            method="POST"
+            class="status-form"
+        >
+            @csrf
+            @method('PATCH')
 
-                @csrf
-                @method('PATCH')
-
-                <select name="order_status"
-                    required
-                    style="padding: 10px; border: 1px solid #d8c8bc; border-radius: 5px; margin-right: 10px;">
-
+            <div>
+                <select name="order_status" class="form-control" required>
                     <option value="processing"
                         {{ $order->order_status == 'processing' ? 'selected' : '' }}>
                         Diproses
@@ -154,38 +272,36 @@
                         {{ $order->order_status == 'cancelled' ? 'selected' : '' }}>
                         Dibatalkan
                     </option>
-
                 </select>
 
-                <button type="submit"
-                    style="padding: 10px 16px; background: #75452e; color: white; border: none; border-radius: 5px; cursor: pointer;">
-                    Simpan Status
-                </button>
-
                 @error('order_status')
-                <p style="color: red; margin-top: 10px;">{{ $message }}</p>
+                    <div class="alert-error">{{ $message }}</div>
                 @enderror
+            </div>
 
-            </form>
-        </div>
+            <button type="submit" class="btn-save">
+                Simpan Status
+            </button>
+        </form>
+    </div>
 
-        <div class="card">
-            <h2>Produk yang Dipesan</h2>
+    <div class="detail-card">
+        <h2>Produk yang Dipesan</h2>
 
-            <div class="table-wrapper">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>No.</th>
-                            <th>Nama Produk</th>
-                            <th>Harga</th>
-                            <th>Jumlah</th>
-                            <th>Subtotal</th>
-                        </tr>
-                    </thead>
+        <div class="table-wrapper">
+            <table class="products-table">
+                <thead>
+                    <tr>
+                        <th>No.</th>
+                        <th>Nama Produk</th>
+                        <th>Harga</th>
+                        <th>Jumlah</th>
+                        <th>Subtotal</th>
+                    </tr>
+                </thead>
 
-                    <tbody>
-                        @forelse ($order->orderItems as $index => $item)
+                <tbody>
+                    @forelse ($order->orderItems as $index => $item)
                         <tr>
                             <td>{{ $index + 1 }}</td>
                             <td>{{ $item->product->name ?? 'Produk tidak ditemukan' }}</td>
@@ -193,23 +309,22 @@
                             <td>{{ $item->quantity }}</td>
                             <td>Rp{{ number_format($item->subtotal, 0, ',', '.') }}</td>
                         </tr>
-                        @empty
+                    @empty
                         <tr>
-                            <td colspan="5">Tidak ada detail produk.</td>
+                            <td colspan="5" class="empty-state">
+                                Tidak ada detail produk.
+                            </td>
                         </tr>
-                        @endforelse
-                    </tbody>
-                </table>
-            </div>
-
-            <p class="total">
-                Total Pesanan:
-                Rp{{ number_format($order->total_amount, 0, ',', '.') }}
-            </p>
+                    @endforelse
+                </tbody>
+            </table>
         </div>
 
+        <p class="total">
+            Total Pesanan:
+            Rp{{ number_format($order->total_amount, 0, ',', '.') }}
+        </p>
     </div>
 
-</body>
-
-</html>
+</div>
+@endsection

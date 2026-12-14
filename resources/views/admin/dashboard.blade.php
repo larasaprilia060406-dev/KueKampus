@@ -1,214 +1,234 @@
-<!DOCTYPE html>
-<html lang="id">
+@extends('admin.layouts.app')
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard Admin | KueKampus.id</title>
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
-</head>
+@section('title', 'Dashboard')
 
-<body class="min-h-screen bg-[#fffaf5] text-[#49352b]">
+@push('styles')
+<style>
+    .welcome-section {
+        margin-bottom: 28px;
+    }
 
-    <div class="flex min-h-screen">
+    .welcome-section h1 {
+        font-size: 26px;
+        font-weight: bold;
+        color: #49352b;
+    }
 
-        <!-- Sidebar -->
-        <aside class="w-64 bg-[#49352b] text-white hidden md:flex flex-col">
+    .welcome-section p {
+        color: #806d61;
+        font-size: 14px;
+        margin-top: 8px;
+    }
 
-            <div class="px-6 py-7 border-b border-white/10">
-                <h1 class="text-2xl font-bold">
-                    KueKampus<span class="text-[#d69b72]">.id</span>
-                </h1>
-                <p class="text-sm text-white/60 mt-1">Administrator Panel</p>
-            </div>
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 20px;
+        margin-bottom: 32px;
+    }
 
-            <nav class="flex-1 px-4 py-6 space-y-2">
+    .stat-card {
+        background: white;
+        border: 1px solid #f0e4da;
+        border-radius: 10px;
+        padding: 23px;
+    }
 
-                <p class="text-xs uppercase tracking-wider text-white/40 px-3 mb-3">
-                    Menu Utama
-                </p>
+    .stat-label {
+        color: #806d61;
+        font-size: 14px;
+    }
 
-                <a href="{{ route('admin.dashboard') }}"
-                    class="block rounded-lg bg-[#75452e] px-4 py-3 text-white">
-                    Dashboard
-                </a>
+    .stat-value {
+        color: #75452e;
+        font-size: 30px;
+        font-weight: bold;
+        margin-top: 12px;
+    }
 
-                <a href="{{ route('products.index') }}"
-                    class="block rounded-lg px-4 py-3 text-white/80 hover:bg-white/10">
-                    Kelola Produk
-                </a>
+    .stat-description {
+        color: #a09186;
+        font-size: 12px;
+        margin-top: 8px;
+    }
 
-                <a href="{{ route('categories.index') }}"
-                    class="block rounded-lg px-4 py-3 text-white/80 hover:bg-white/10">
-                    Kelola Kategori
-                </a>
+    .section-title {
+        font-size: 20px;
+        font-weight: bold;
+        margin-bottom: 18px;
+    }
 
-                <a href="{{ route('admin.orders.index') }}"
-                    class="block rounded-lg px-4 py-3 text-white/80 hover:bg-white/10">
-                    Manajemen Pesanan
-                </a>
+    .management-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 20px;
+        margin-bottom: 30px;
+    }
 
-            </nav>
+    .management-card {
+        display: block;
+        background: white;
+        border: 1px solid #f0e4da;
+        border-radius: 10px;
+        padding: 24px;
+        text-decoration: none;
+        color: #49352b;
+        transition: 0.2s;
+    }
 
-            <div class="p-4 border-t border-white/10">
-                <form method="POST" action="{{ route('logout') }}">
-                    @csrf
-                    <button type="submit"
-                        class="w-full rounded-lg bg-white/10 px-4 py-3 text-left text-white hover:bg-white/20">
-                        Logout
-                    </button>
-                </form>
-            </div>
+    .management-card:hover {
+        border-color: #c98f69;
+        transform: translateY(-3px);
+        box-shadow: 0 5px 15px rgba(73, 53, 43, 0.08);
+    }
 
-        </aside>
+    .management-card h3 {
+        font-size: 17px;
+        font-weight: bold;
+    }
 
-        <!-- Konten Utama -->
-        <main class="flex-1 min-w-0">
+    .management-card p {
+        color: #806d61;
+        font-size: 13px;
+        margin-top: 10px;
+        line-height: 1.6;
+    }
 
-            <!-- Header -->
-            <header class="bg-white px-5 md:px-8 py-5 shadow-sm flex flex-wrap justify-between items-center gap-3">
-                <div>
-                    <h2 class="text-xl font-bold">Dashboard Admin</h2>
-                    <p class="text-sm text-gray-500 mt-1">
-                        Ringkasan pengelolaan KueKampus.id
-                    </p>
-                </div>
+    .card-link {
+        color: #9a5938;
+        font-weight: bold;
+        font-size: 13px;
+        margin-top: 20px;
+    }
 
-                <div class="text-sm text-[#75452e] font-semibold">
-                    Administrator
-                </div>
-            </header>
+    .information-card {
+        background: #f5e6d9;
+        border-radius: 10px;
+        padding: 24px;
+    }
 
-            <div class="p-5 md:p-8">
+    .information-card h2 {
+        font-size: 17px;
+        font-weight: bold;
+    }
 
-                <!-- Sambutan -->
-                <div class="mb-8">
-                    <h1 class="text-2xl md:text-3xl font-bold text-[#49352b]">
-                        Selamat Datang, Admin!
-                    </h1>
+    .information-card p {
+        color: #80685a;
+        font-size: 13px;
+        margin-top: 10px;
+        line-height: 1.7;
+    }
 
-                    <p class="text-gray-500 mt-2">
-                        Kelola produk, kategori, dan pesanan pelanggan melalui dashboard ini.
-                    </p>
-                </div>
+    @media (max-width: 1000px) {
+        .stats-grid,
+        .management-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
 
-                <!-- Statistik -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5 mb-8">
+    @media (max-width: 600px) {
+        .stats-grid,
+        .management-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+@endpush
 
-                    <div class="bg-white rounded-xl p-6 shadow-sm border border-[#f0e4da]">
-                        <p class="text-sm text-gray-500">Total Pesanan</p>
-                        <h3 class="text-3xl font-bold mt-3 text-[#75452e]">
-                            {{ $totalOrders }}
-                        </h3>
-                        <p class="text-xs text-gray-400 mt-2">Seluruh pesanan pelanggan</p>
-                    </div>
+@section('content')
 
-                    <div class="bg-white rounded-xl p-6 shadow-sm border border-[#f0e4da]">
-                        <p class="text-sm text-gray-500">Total Produk</p>
-                        <h3 class="text-3xl font-bold mt-3 text-[#75452e]">
-                            {{ $totalProducts }}
-                        </h3>
-                        <p class="text-xs text-gray-400 mt-2">Produk yang tersedia</p>
-                    </div>
+<div class="welcome-section">
+    <h1>Selamat Datang, Admin!</h1>
+    <p>
+        Kelola produk, kategori, dan pesanan pelanggan melalui dashboard ini.
+    </p>
+</div>
 
-                    <div class="bg-white rounded-xl p-6 shadow-sm border border-[#f0e4da]">
-                        <p class="text-sm text-gray-500">Total Kategori</p>
-                        <h3 class="text-3xl font-bold mt-3 text-[#75452e]">
-                            {{ $totalCategories }}
-                        </h3>
-                        <p class="text-xs text-gray-400 mt-2">Kategori produk</p>
-                    </div>
+<div class="stats-grid">
 
-                    <div class="bg-white rounded-xl p-6 shadow-sm border border-[#f0e4da]">
-                        <p class="text-sm text-gray-500">Pesanan Menunggu</p>
-                        <h3 class="text-3xl font-bold mt-3 text-[#c47b42]">
-                            {{ $pendingOrders }}
-                        </h3>
-                        <p class="text-xs text-gray-400 mt-2">Pesanan berstatus pending</p>
-                    </div>
-
-                    <!-- Total Transaksi -->
-                    <div class="bg-white rounded-xl p-6 shadow-sm border border-[#f0e4da]">
-                        <p class="text-sm text-gray-500">Transaksi Berhasil</p>
-                        <h3 class="text-3xl font-bold mt-3 text-[#75452e]">
-                            {{ $totalTransactions }}
-                        </h3>
-                        <p class="text-xs text-gray-400 mt-2">
-                            Pesanan dengan pembayaran berhasil
-                        </p>
-                    </div>
-
-                    <!-- Total Pendapatan -->
-                    <div class="bg-white rounded-xl p-6 shadow-sm border border-[#f0e4da]">
-                        <p class="text-sm text-gray-500">Total Pendapatan</p>
-                        <h3 class="text-3xl font-bold mt-3 text-[#75452e]">
-                            Rp{{ number_format($totalRevenue, 0, ',', '.') }}
-                        </h3>
-                        <p class="text-xs text-gray-400 mt-2">
-                            Dari seluruh transaksi berhasil
-                        </p>
-                    </div>
-
-                </div>
-
-                <!-- Menu Pengelolaan -->
-                <div class="mb-8">
-                    <h2 class="text-xl font-bold mb-4">Pengelolaan Toko</h2>
-
-                    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-
-                        <a href="{{ route('products.index') }}"
-                            class="bg-white rounded-xl p-6 shadow-sm border border-[#f0e4da] hover:shadow-md transition">
-                            <h3 class="font-bold text-lg">Kelola Produk</h3>
-                            <p class="text-sm text-gray-500 mt-2">
-                                Tambah, ubah, dan hapus data produk kue.
-                            </p>
-                            <p class="text-[#9a5938] font-semibold text-sm mt-5">
-                                Buka Pengelolaan →
-                            </p>
-                        </a>
-
-                        <a href="{{ route('categories.index') }}"
-                            class="bg-white rounded-xl p-6 shadow-sm border border-[#f0e4da] hover:shadow-md transition">
-                            <h3 class="font-bold text-lg">Kelola Kategori</h3>
-                            <p class="text-sm text-gray-500 mt-2">
-                                Atur kategori untuk mengelompokkan produk.
-                            </p>
-                            <p class="text-[#9a5938] font-semibold text-sm mt-5">
-                                Buka Pengelolaan →
-                            </p>
-                        </a>
-
-                        <a href="{{ route('admin.orders.index') }}"
-                            class="bg-white rounded-xl p-6 shadow-sm border border-[#f0e4da] hover:shadow-md transition">
-                            <h3 class="font-bold text-lg">Manajemen Pesanan</h3>
-                            <p class="text-sm text-gray-500 mt-2">
-                                Lihat detail pesanan dan perbarui status pengiriman.
-                            </p>
-                            <p class="text-[#9a5938] font-semibold text-sm mt-5">
-                                Buka Pengelolaan →
-                            </p>
-                        </a>
-
-                    </div>
-                </div>
-
-                <!-- Informasi -->
-                <div class="bg-[#f5e6d9] rounded-xl p-6">
-                    <h2 class="font-bold text-lg">Informasi Dashboard</h2>
-                    <p class="text-sm text-[#80685a] mt-2 leading-relaxed">
-                        Dashboard ini digunakan administrator untuk mengelola
-                        data produk, kategori, dan pesanan pada platform
-                        e-commerce KueKampus.id.
-                    </p>
-                </div>
-
-            </div>
-
-        </main>
-
+    <div class="stat-card">
+        <p class="stat-label">Total Pesanan</p>
+        <h3 class="stat-value">{{ $totalOrders }}</h3>
+        <p class="stat-description">Seluruh pesanan pelanggan</p>
     </div>
 
-</body>
+    <div class="stat-card">
+        <p class="stat-label">Total Produk</p>
+        <h3 class="stat-value">{{ $totalProducts }}</h3>
+        <p class="stat-description">Produk yang tersedia</p>
+    </div>
 
-</html>
+    <div class="stat-card">
+        <p class="stat-label">Total Kategori</p>
+        <h3 class="stat-value">{{ $totalCategories }}</h3>
+        <p class="stat-description">Kategori produk</p>
+    </div>
+
+    <div class="stat-card">
+        <p class="stat-label">Pesanan Menunggu</p>
+        <h3 class="stat-value" style="color: #c47b42;">
+            {{ $pendingOrders }}
+        </h3>
+        <p class="stat-description">Pesanan berstatus pending</p>
+    </div>
+
+    <div class="stat-card">
+        <p class="stat-label">Transaksi Berhasil</p>
+        <h3 class="stat-value">{{ $totalTransactions }}</h3>
+        <p class="stat-description">
+            Pesanan dengan pembayaran berhasil
+        </p>
+    </div>
+
+    <div class="stat-card">
+        <p class="stat-label">Total Pendapatan</p>
+        <h3 class="stat-value">
+            Rp{{ number_format($totalRevenue, 0, ',', '.') }}
+        </h3>
+        <p class="stat-description">
+            Dari seluruh transaksi berhasil
+        </p>
+    </div>
+
+</div>
+
+<h2 class="section-title">Pengelolaan Toko</h2>
+
+<div class="management-grid">
+
+    <a href="{{ route('products.index') }}" class="management-card">
+        <h3>Manajemen Produk</h3>
+        <p>
+            Tambah, ubah, dan hapus data produk kue.
+        </p>
+        <div class="card-link">Buka Pengelolaan →</div>
+    </a>
+
+    <a href="{{ route('categories.index') }}" class="management-card">
+        <h3>Manajemen Kategori</h3>
+        <p>
+            Atur kategori untuk mengelompokkan produk.
+        </p>
+        <div class="card-link">Buka Pengelolaan →</div>
+    </a>
+
+    <a href="{{ route('admin.orders.index') }}" class="management-card">
+        <h3>Manajemen Pesanan</h3>
+        <p>
+            Lihat detail pesanan dan perbarui status pengiriman.
+        </p>
+        <div class="card-link">Buka Pengelolaan →</div>
+    </a>
+
+</div>
+
+<div class="information-card">
+    <h2>Informasi Dashboard</h2>
+    <p>
+        Dashboard ini digunakan administrator untuk mengelola
+        data produk, kategori, dan pesanan pada platform
+        e-commerce KueKampus.id.
+    </p>
+</div>
+
+@endsection

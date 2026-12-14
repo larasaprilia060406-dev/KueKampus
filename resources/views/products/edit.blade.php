@@ -1,437 +1,326 @@
+@extends('admin.layouts.app')
 
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Edit Produk | KueKampus.id</title>
+@section('title', 'Edit Produk')
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+@push('styles')
+.back-link,
+.back-link:link,
+.back-link:visited,
+.back-link:hover,
+.back-link:active,
+.btn-back,
+.btn-back:link,
+.btn-back:visited,
+.btn-back:hover,
+.btn-back:active {
+    color: #75452e !important;
+    font-weight: 600 !important;
+    text-decoration: none !important;
+}
 
-        body {
-            font-family: Arial, sans-serif;
-            background: #fffaf5;
-            color: #49352b;
-            line-height: 1.6;
-        }
+<style>
+    .back-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: #75452e !important;
+        text-decoration: none !important;
+        font-size: 14px;
+        font-weight: 600;
+        margin-bottom: 22px;
+    }
 
-        header {
-            background: #ffffff;
-            border-bottom: 1px solid #eadfd5;
-            padding: 18px 7%;
-        }
+    .back-link:hover {
+        color: #49352b !important;
+        text-decoration: underline !important;
+    }
 
-        .navbar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 15px;
-        }
+    .form-heading {
+        margin-bottom: 24px;
+    }
 
-        .logo {
-            color: #49352b;
-            font-size: 24px;
-            font-weight: bold;
-            text-decoration: none;
-        }
+    .form-heading p {
+        color: #806d61;
+        font-size: 14px;
+    }
 
-        .logo-dot {
-            color: #c98f69;
-        }
+    .form-card {
+        background: #fff;
+        padding: 30px;
+        border: 1px solid #eadfd5;
+        border-radius: 10px;
+        box-shadow: 0 3px 12px rgba(80, 52, 32, 0.04);
+        max-width: 900px;
+    }
 
-        nav {
-            display: flex;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 22px;
-        }
+    .form-card h2 {
+        font-size: 20px;
+        font-weight: bold;
+        margin-bottom: 5px;
+    }
 
-        nav a {
-            color: #49352b;
-            text-decoration: none;
-            font-size: 14px;
-        }
+    .form-description {
+        color: #806d61;
+        font-size: 14px;
+        margin-bottom: 25px;
+    }
 
-        nav a:hover,
-        nav a.active {
-            color: #a66542;
-        }
+    .form-group {
+        margin-bottom: 20px;
+    }
 
-        .page-heading {
-            background: #f8e8dc;
-            padding: 30px 7%;
-        }
+    .form-group label {
+        display: block;
+        font-weight: 600;
+        font-size: 14px;
+        margin-bottom: 8px;
+        color: #49352b;
+    }
 
-        .page-heading h1 {
-            font-size: 30px;
-            margin-bottom: 5px;
-        }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+        width: 100%;
+        padding: 12px 14px;
+        border: 1px solid #dfd1c3;
+        border-radius: 7px;
+        background: #fff;
+        color: #49352b;
+        font-family: inherit;
+        font-size: 14px;
+    }
 
-        .page-heading p {
-            color: #70594b;
-            font-size: 15px;
-        }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+        outline: none;
+        border-color: #9b6b4c;
+        box-shadow: 0 0 0 2px rgba(155, 107, 76, 0.12);
+    }
 
-        .container {
-            max-width: 850px;
-            margin: 0 auto;
-            padding: 32px 24px 55px;
-        }
+    .form-group textarea {
+        min-height: 110px;
+        resize: vertical;
+    }
 
-        .back-link {
-            display: inline-block;
-            color: #805039;
-            text-decoration: none;
-            margin-bottom: 20px;
-            font-size: 14px;
-        }
+    .help-text {
+        display: block;
+        color: #806d61;
+        font-size: 12px;
+        margin-top: 7px;
+    }
 
-        .back-link:hover {
-            text-decoration: underline;
-        }
+    .current-image {
+        width: 150px;
+        height: 150px;
+        object-fit: cover;
+        border: 1px solid #eadfd5;
+        border-radius: 7px;
+        display: block;
+        margin-bottom: 14px;
+    }
 
+    .no-image {
+        width: 150px;
+        height: 100px;
+        background: #f3e5d9;
+        color: #806d61;
+        border-radius: 7px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 14px;
+        font-size: 13px;
+    }
+
+    .alert-error {
+        background: #fff0ed;
+        border: 1px solid #edc9c2;
+        color: #a12a20;
+        padding: 13px 16px;
+        border-radius: 7px;
+        margin-bottom: 20px;
+        font-size: 14px;
+    }
+
+    .form-actions {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        gap: 12px;
+        border-top: 1px solid #f0e5dc;
+        padding-top: 22px;
+        margin-top: 25px;
+    }
+
+    .btn {
+        display: inline-block;
+        padding: 11px 18px;
+        border: none;
+        border-radius: 7px;
+        font-family: inherit;
+        font-size: 14px;
+        text-decoration: none;
+        cursor: pointer;
+        text-align: center;
+        font-weight: 600;
+    }
+
+    .btn-save {
+        background: #79543c;
+        color: #fff;
+    }
+
+    .btn-save:hover {
+        background: #62412e;
+    }
+
+    .btn-cancel {
+        background: #f1e8de;
+        color: #634b3c;
+    }
+
+    .btn-cancel:hover {
+        background: #e9dbcd;
+    }
+
+    @media (max-width: 600px) {
         .form-card {
-            background: #ffffff;
-            border: 1px solid #eadfd5;
-            border-radius: 10px;
-            padding: 28px;
+            padding: 20px;
         }
+    }
+</style>
+@endpush
 
-        .form-card h2 {
-            font-size: 21px;
-            margin-bottom: 5px;
-        }
+@section('content')
 
-        .form-description {
-            color: #806d61;
-            font-size: 14px;
-            margin-bottom: 25px;
-        }
+<a href="{{ route('products.index') }}" class="back-link">
+    ← Kembali ke Manajemen Produk
+</a>
 
-        .form-group {
-            margin-bottom: 20px;
-        }
+<div class="form-heading">
+    <p>Perbarui informasi produk KueKampus.id.</p>
+</div>
 
-        label {
-            display: block;
-            font-weight: bold;
-            font-size: 14px;
-            margin-bottom: 7px;
-        }
+<div class="form-card">
 
-        input,
-        select,
-        textarea {
-            width: 100%;
-            padding: 11px 12px;
-            border: 1px solid #ddcfc3;
-            border-radius: 5px;
-            background: #ffffff;
-            color: #49352b;
-            font-family: Arial, sans-serif;
-            font-size: 14px;
-        }
+    <h2>Informasi Produk</h2>
+    <p class="form-description">
+        Ubah data produk pada formulir di bawah ini.
+    </p>
 
-        input:focus,
-        select:focus,
-        textarea:focus {
-            outline: none;
-            border-color: #b7805d;
-            box-shadow: 0 0 0 2px rgba(183, 128, 93, 0.12);
-        }
+    @if ($errors->any())
+    <div class="alert-error">
+        <strong>Periksa kembali data berikut:</strong>
+        <ul style="margin: 8px 0 0 20px;">
+            @foreach ($errors->all() as $error)
+            <li>{{ $error }}</li>
+            @endforeach
+        </ul>
+    </div>
+    @endif
 
-        textarea {
-            min-height: 110px;
-            resize: vertical;
-        }
+    <form
+        action="{{ route('products.update', $product->id) }}"
+        method="POST"
+        enctype="multipart/form-data">
+        @csrf
+        @method('PUT')
 
-        .help-text {
-            display: block;
-            color: #806d61;
-            font-size: 12px;
-            margin-top: 6px;
-        }
+        <div class="form-group">
+            <label for="name">Nama Produk *</label>
+            <input
+                type="text"
+                id="name"
+                name="name"
+                value="{{ old('name', $product->name) }}"
+                required>
+        </div>
 
-        .current-image {
-            width: 150px;
-            height: 150px;
-            object-fit: cover;
-            border: 1px solid #eadfd5;
-            border-radius: 7px;
-            display: block;
-            margin-bottom: 12px;
-        }
+        <div class="form-group">
+            <label for="category_id">Kategori *</label>
+            <select id="category_id" name="category_id" required>
+                <option value="">-- Pilih Kategori --</option>
 
-        .no-image {
-            width: 150px;
-            height: 100px;
-            background: #f3e5d9;
-            color: #806d61;
-            border-radius: 7px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-bottom: 12px;
-            font-size: 13px;
-        }
+                @foreach ($categories as $category)
+                <option
+                    value="{{ $category->id }}"
+                    {{ old('category_id', $product->category_id) == $category->id ? 'selected' : '' }}>
+                    {{ $category->name }}
+                </option>
+                @endforeach
+            </select>
+        </div>
 
-        .alert-error {
-            background: #fbe9e6;
-            border: 1px solid #edc9c2;
-            color: #923e32;
-            padding: 13px 16px;
-            border-radius: 6px;
-            margin-bottom: 20px;
-            font-size: 14px;
-        }
+        <div class="form-group">
+            <label for="price">Harga (Rp) *</label>
+            <input
+                type="number"
+                id="price"
+                name="price"
+                min="0"
+                step="1"
+                value="{{ old('price', $product->price) }}"
+                required>
+        </div>
 
-        .form-actions {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            border-top: 1px solid #f0e5dc;
-            padding-top: 22px;
-            margin-top: 25px;
-        }
+        <div class="form-group">
+            <label for="stock">Stok Produk *</label>
+            <input
+                type="number"
+                id="stock"
+                name="stock"
+                min="0"
+                step="1"
+                value="{{ old('stock', $product->stock) }}"
+                required>
+        </div>
 
-        .btn {
-            display: inline-block;
-            padding: 11px 17px;
-            border: none;
-            border-radius: 5px;
-            font-family: inherit;
-            font-size: 14px;
-            text-decoration: none;
-            cursor: pointer;
-            text-align: center;
-        }
+        <div class="form-group">
+            <label for="description">Deskripsi Produk</label>
+            <textarea
+                id="description"
+                name="description">{{ old('description', $product->description) }}</textarea>
+        </div>
 
-        .btn-save {
-            background: #805039;
-            color: #ffffff;
-        }
+        <div class="form-group">
+            <label>Gambar Produk Saat Ini</label>
 
-        .btn-save:hover {
-            background: #65402e;
-        }
+            @if ($product->image)
+            <img
+                src="{{ asset('storage/' . $product->image) }}"
+                alt="{{ $product->name }}"
+                class="current-image">
+            @else
+            <div class="no-image">Belum ada gambar</div>
+            @endif
 
-        .btn-cancel {
-            background: #f3e5d9;
-            color: #65402e;
-        }
+            <label for="image">Ganti Gambar (Opsional)</label>
+            <input
+                type="file"
+                id="image"
+                name="image"
+                accept="image/*">
 
-        .btn-cancel:hover {
-            background: #ead7c7;
-        }
+            <span class="help-text">
+                Pilih gambar baru jika ingin mengganti gambar produk.
+                Kosongkan jika tidak ingin menggantinya.
+            </span>
+        </div>
 
-        footer {
-            background: #49352b;
-            color: #ffffff;
-            text-align: center;
-            padding: 22px 7%;
-            font-size: 13px;
-        }
-
-        @media (max-width: 600px) {
-            header {
-                padding: 16px 5%;
-            }
-
-            .navbar {
-                align-items: flex-start;
-                flex-direction: column;
-            }
-
-            nav {
-                gap: 14px;
-            }
-
-            .page-heading {
-                padding: 25px 5%;
-            }
-
-            .page-heading h1 {
-                font-size: 25px;
-            }
-
-            .container {
-                padding: 24px 16px 40px;
-            }
-
-            .form-card {
-                padding: 20px 16px;
-            }
-        }
-    </style>
-</head>
-
-<body>
-
-    <header>
-        <div class="navbar">
-            <a href="/" class="logo">
-                KueKampus<span class="logo-dot">.id</span>
+        <div class="form-actions">
+            <a
+                href="{{ route('products.index') }}"
+                class="btn btn-cancel">
+                Batal
             </a>
 
-            <nav>
-                <a href="/">Beranda</a>
-                <a href="/produk">Produk</a>
-                <a href="/kategori">Kategori</a>
-                <a href="/tentang-kami">Tentang Kami</a>
-                <a href="{{ route('products.index') }}" class="active">
-                    Manajemen Produk
-                </a>
-            </nav>
+            <button type="submit" class="btn btn-save">
+                Simpan Perubahan
+            </button>
         </div>
-    </header>
 
-    <section class="page-heading">
-        <h1>Edit Produk</h1>
-        <p>Perbarui informasi produk KueKampus.id.</p>
-    </section>
+    </form>
+</div>
 
-    <main class="container">
-
-        <a href="{{ route('products.index') }}" class="back-link">
-            &larr; Kembali ke Manajemen Produk
-        </a>
-
-        @if ($errors->any())
-            <div class="alert-error">
-                <strong>Periksa kembali data berikut:</strong>
-                <ul style="margin: 8px 0 0 20px;">
-                    @foreach ($errors->all() as $error)
-                        <li>{{ $error }}</li>
-                    @endforeach
-                </ul>
-            </div>
-        @endif
-
-        <div class="form-card">
-            <h2>Informasi Produk</h2>
-            <p class="form-description">
-                Ubah data produk pada formulir di bawah ini.
-            </p>
-
-            <form
-                action="{{ route('products.update', $product->id) }}"
-                method="POST"
-                enctype="multipart/form-data"
-            >
-                @csrf
-                @method('PUT')
-
-                <div class="form-group">
-                    <label for="name">Nama Produk</label>
-                    <input
-                        type="text"
-                        id="name"
-                        name="name"
-                        value="{{ old('name', $product->name) }}"
-                        required
-                    >
-                </div>
-
-                <div class="form-group">
-                    <label for="category_id">Kategori</label>
-                    <select id="category_id" name="category_id" required>
-                        <option value="">-- Pilih Kategori --</option>
-
-                        @foreach ($categories as $category)
-                            <option
-                                value="{{ $category->id }}"
-                                {{ old('category_id', $product->category_id) == $category->id ? 'selected' : '' }}
-                            >
-                                {{ $category->name }}
-                            </option>
-                        @endforeach
-                    </select>
-                </div>
-
-                <div class="form-group">
-                    <label for="price">Harga (Rp)</label>
-                    <input
-                        type="number"
-                        id="price"
-                        name="price"
-                        min="0"
-                        step="1"
-                        value="{{ old('price', $product->price) }}"
-                        required
-                    >
-                </div>
-
-                <div class="form-group">
-                    <label for="stock">Stok</label>
-                    <input
-                        type="number"
-                        id="stock"
-                        name="stock"
-                        min="0"
-                        value="{{ old('stock', $product->stock) }}"
-                        required
-                    >
-                </div>
-
-                <div class="form-group">
-                    <label for="description">Deskripsi Produk</label>
-                    <textarea
-                        id="description"
-                        name="description"
-                    >{{ old('description', $product->description) }}</textarea>
-                </div>
-
-                <div class="form-group">
-                    <label>Gambar Produk Saat Ini</label>
-
-                    @if ($product->image)
-                        <img
-                            src="{{ asset('storage/' . $product->image) }}"
-                            alt="{{ $product->name }}"
-                            class="current-image"
-                        >
-                    @else
-                        <div class="no-image">Belum ada gambar</div>
-                    @endif
-
-                    <label for="image">Ganti Gambar (Opsional)</label>
-                    <input
-                        type="file"
-                        id="image"
-                        name="image"
-                        accept="image/*"
-                    >
-                    <span class="help-text">
-                        Pilih gambar baru jika ingin mengganti gambar produk.
-                        Kosongkan jika tidak ingin menggantinya.
-                    </span>
-                </div>
-
-                <div class="form-actions">
-                    <button type="submit" class="btn btn-save">
-                        Simpan Perubahan
-                    </button>
-
-                    <a
-                        href="{{ route('products.index') }}"
-                        class="btn btn-cancel"
-                    >
-                        Batal
-                    </a>
-                </div>
-            </form>
-        </div>
-    </main>
-
-    <footer>
-        <p>&copy; {{ date('Y') }} KueKampus.id. Mendukung UMKM makanan rumahan.</p>
-    </footer>
-
-</body>
-</html>
+@endsection

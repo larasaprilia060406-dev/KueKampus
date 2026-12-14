@@ -1,109 +1,104 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Manajemen Pesanan | KueKampus.id</title>
+@extends('admin.layouts.app')
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
+@section('title', 'Manajemen Pesanan')
+
+@push('styles')
+<style>
+    .orders-wrapper {
+        width: 100%;
+    }
+
+    .page-description {
+        color: #806f63;
+        margin-bottom: 25px;
+    }
+
+    .table-wrapper {
+        background: #ffffff;
+        border: 1px solid #eee3d8;
+        border-radius: 12px;
+        overflow-x: auto;
+    }
+
+    .orders-table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 850px;
+    }
+
+    .orders-table th,
+    .orders-table td {
+        padding: 16px 18px;
+        text-align: left;
+        border-bottom: 1px solid #eee5de;
+    }
+
+    .orders-table th {
+        background: #f8e9dc;
+        color: #49352b;
+        font-weight: 600;
+        white-space: nowrap;
+    }
+
+    .orders-table tbody tr:hover {
+        background: #fffaf5;
+    }
+
+    .orders-table tbody tr:last-child td {
+        border-bottom: none;
+    }
+
+    .status {
+        display: inline-block;
+        padding: 6px 11px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 600;
+        background: #f3e8dc;
+        color: #75452e;
+        white-space: nowrap;
+    }
+
+    .btn-detail {
+        display: inline-block;
+        background: #75452e;
+        color: #ffffff;
+        padding: 8px 15px;
+        border-radius: 6px;
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: 600;
+        transition: background 0.2s;
+    }
+
+    .btn-detail:hover {
+        background: #49352b;
+    }
+
+    .empty-state {
+        text-align: center !important;
+        color: #806f63;
+        padding: 35px !important;
+    }
+
+    @media (max-width: 768px) {
+        .orders-table th,
+        .orders-table td {
+            padding: 12px;
         }
+    }
+</style>
+@endpush
 
-        body {
-            font-family: Arial, sans-serif;
-            background: #fffaf5;
-            color: #49352b;
-            padding: 30px;
-        }
+@section('content')
+<div class="orders-wrapper">
 
-        .container {
-            max-width: 1200px;
-            margin: auto;
-        }
-
-        h1 {
-            margin-bottom: 8px;
-        }
-
-        .description {
-            color: #806e63;
-            margin-bottom: 25px;
-        }
-
-        .table-wrapper {
-            background: white;
-            border-radius: 10px;
-            padding: 20px;
-            overflow-x: auto;
-            box-shadow: 0 2px 8px rgba(0,0,0,.06);
-        }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            min-width: 750px;
-        }
-
-        th, td {
-            padding: 14px;
-            text-align: left;
-            border-bottom: 1px solid #eee5de;
-        }
-
-        th {
-            background: #f8eee6;
-        }
-
-        .status {
-            display: inline-block;
-            padding: 6px 10px;
-            border-radius: 20px;
-            font-size: 12px;
-            background: #f3e8dc;
-        }
-
-        .detail {
-            display: inline-block;
-            background: #75452e;
-            color: white;
-            padding: 8px 12px;
-            border-radius: 5px;
-            text-decoration: none;
-            font-size: 13px;
-        }
-
-        .empty {
-            text-align: center;
-            color: #806e63;
-            padding: 25px;
-        }
-
-        .back {
-            display: inline-block;
-            margin-bottom: 20px;
-            color: #75452e;
-            text-decoration: none;
-        }
-    </style>
-</head>
-<body>
-
-<div class="container">
-
-    <a href="{{ route('admin.dashboard') }}" class="back">
-        &larr; Kembali ke Dashboard
-    </a>
-
-    <h1>Manajemen Pesanan</h1>
-    <p class="description">
-        Daftar pesanan pelanggan KueKampus.id
+    <p class="page-description">
+        Kelola dan pantau seluruh pesanan pelanggan KueKampus.id.
     </p>
 
     <div class="table-wrapper">
-        <table>
+        <table class="orders-table">
             <thead>
                 <tr>
                     <th>No.</th>
@@ -120,29 +115,43 @@
                 @forelse ($orders as $index => $order)
                     <tr>
                         <td>{{ $index + 1 }}</td>
-                        <td>{{ $order->order_number }}</td>
-                        <td>{{ $order->user->name ?? 'Pengguna tidak ditemukan' }}</td>
-                        <td>Rp{{ number_format($order->total_amount, 0, ',', '.') }}</td>
+
+                        <td>
+                            {{ $order->order_number }}
+                        </td>
+
+                        <td>
+                            {{ $order->user->name ?? 'Pengguna tidak ditemukan' }}
+                        </td>
+
+                        <td>
+                            Rp{{ number_format($order->total_amount, 0, ',', '.') }}
+                        </td>
+
                         <td>
                             <span class="status">
                                 {{ ucfirst($order->payment_status) }}
                             </span>
                         </td>
+
                         <td>
                             <span class="status">
                                 {{ ucfirst($order->order_status) }}
                             </span>
                         </td>
+
                         <td>
-                            <a href="{{ route('admin.orders.show', $order->id) }}"
-                               class="detail">
+                            <a
+                                href="{{ route('admin.orders.show', $order->id) }}"
+                                class="btn-detail"
+                            >
                                 Detail
                             </a>
                         </td>
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="7" class="empty">
+                        <td colspan="7" class="empty-state">
                             Belum ada pesanan pelanggan.
                         </td>
                     </tr>
@@ -152,6 +161,4 @@
     </div>
 
 </div>
-
-</body>
-</html>
+@endsection
